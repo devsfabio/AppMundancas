@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Mudança</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+
+        <!-- Splash Screen -->
+        <div class="screen active" id="splash">
+          <div class="splash">
+            <div class="splash-logo">📦</div>
+            <h1>MoveFast</h1>
+            <p>Mudanças Profissionais</p>
+          </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div class="screen" id="welcome">
+          <div class="welcome">
+            <div class="welcome-icon">🏠</div>
+            <h2>Bem-vindo ao MoveFast</h2>
+            <p>Mudanças residenciais rápidas, seguras e profissionais</p>
+
+            <button
+              class="btn btn-primary"
+              onclick="showScreen('cliente-form')"
+            >
+              <span class="btn-icon">📦</span>
+              Quero fazer minha mudança
+            </button>
+
+            <button
+              class="btn btn-secondary"
+              onclick="showScreen('profissional-dashboard')"
+            >
+              <span class="btn-icon">🚛</span>
+              Sou profissional
+            </button>
+          </div>
+        </div>
+
+        <!-- Cliente Form Screen -->
+        <div class="screen" id="cliente-form">
+          <div class="header">
+            <button class="header-back" onclick="showScreen('welcome')">
+              ←
+            </button>
+            <h2>Nova Mudança</h2>
+          </div>
+
+          <div class="form-container">
+            <div class="form-group">
+              <label class="form-label">Tipo de Imóvel</label>
+              <div class="radio-group">
+                <div class="radio-option selected">
+                  <div class="radio-option-icon">🏠</div>
+                  <div class="radio-option-text">Casa</div>
+                </div>
+                <div class="radio-option">
+                  <div class="radio-option-icon">🏢</div>
+                  <div class="radio-option-text">Apartamento</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Endereço de Retirada</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="📍 Digite o endereço completo"
+                value="Av. Paulista, 1000"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Endereço de Entrega</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="📍 Digite o endereço completo"
+                value="Rua Augusta, 500"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tipo de Mudança</label>
+              <div
+                class="radio-group"
+                style="grid-template-columns: 1fr 1fr 1fr"
+              >
+                <div class="radio-option">
+                  <div class="radio-option-icon">📦</div>
+                  <div class="radio-option-text">Pequena</div>
+                </div>
+                <div class="radio-option selected">
+                  <div class="radio-option-icon">📦📦</div>
+                  <div class="radio-option-text">Média</div>
+                </div>
+                <div class="radio-option">
+                  <div class="radio-option-icon">📦📦📦</div>
+                  <div class="radio-option-text">Grande</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Itens Especiais</label>
+              <div class="checkbox-list">
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">❄️</span>
+                  <span class="checkbox-text">Geladeira</span>
+                  <span class="checkbox-check">✓</span>
+                </div>
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">🛋️</span>
+                  <span class="checkbox-text">Sofá</span>
+                  <span class="checkbox-check">✓</span>
+                </div>
+                <div class="checkbox-item">
+                  <span class="checkbox-icon">🚪</span>
+                  <span class="checkbox-text">Guarda-roupa</span>
+                  <span class="checkbox-check">✓</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Data e Horário</label>
+              <input
+                type="datetime-local"
+                class="form-input"
+                value="2026-02-10T09:00"
+              />
+            </div>
+          </div>
+
+          <div class="price-card">
+            <div class="price-label">Valor Estimado</div>
+            <div class="price-value">R$ 380</div>
+            <div class="price-details">
+              <div class="price-detail">
+                <span>Distância: 8.5 km</span>
+                <span>R$ 180</span>
+              </div>
+              <div class="price-detail">
+                <span>Volume médio</span>
+                <span>R$ 150</span>
+              </div>
+              <div class="price-detail">
+                <span>Itens especiais (2)</span>
+                <span>R$ 50</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding: 0 24px 24px">
+            <button
+              class="btn btn-primary"
+              onclick="showScreen('profissional-dashboard')"
+            >
+              Confirmar Mudança
+            </button>
+          </div>
+        </div>
+
+        <!-- Professional Dashboard -->
+        <div class="screen" id="profissional-dashboard">
+          <div class="dashboard">
+            <div class="dashboard-header">
+              <div class="dashboard-greeting">Olá,</div>
+              <div class="dashboard-name">Carlos Silva 👋</div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-value">24</div>
+                  <div class="stat-label">Mudanças</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">4.9 ⭐</div>
+                  <div class="stat-label">Avaliação</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="jobs-section">
+              <div class="section-header">
+                <h3 class="section-title">Mudanças Disponíveis</h3>
+                <button class="filter-btn">🔍 Filtros</button>
+              </div>
+
+              <div class="job-card" onclick="showScreen('job-details')">
+                <div class="job-header">
+                  <div class="job-price">R$ 380</div>
+                  <div class="job-badge">NOVA</div>
+                </div>
+                <div class="job-info">
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📍</span>
+                    <span>Av. Paulista → Rua Augusta</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🏢</span>
+                    <span>Casa • Mudança Média</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📦</span>
+                    <span>Geladeira, Sofá</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🚗</span>
+                    <span>8.5 km • 25 min</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📅</span>
+                    <span>Amanhã, 09:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div class="job-price">R$ 520</div>
+                  <div class="job-badge">URGENTE</div>
+                </div>
+                <div class="job-info">
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📍</span>
+                    <span>Vila Madalena → Pinheiros</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🏢</span>
+                    <span>Apartamento 3º andar • Sem elevador</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📦</span>
+                    <span>Mudança Grande</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🚗</span>
+                    <span>4.2 km • 15 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="job-card">
+                <div class="job-header">
+                  <div class="job-price">R$ 280</div>
+                  <div class="job-badge">HOJE</div>
+                </div>
+                <div class="job-info">
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📍</span>
+                    <span>Mooca → Tatuapé</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🏢</span>
+                    <span>Apartamento • Com elevador</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">📦</span>
+                    <span>Mudança Pequena</span>
+                  </div>
+                  <div class="job-detail">
+                    <span class="job-detail-icon">🚗</span>
+                    <span>6.8 km • 20 min</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Details -->
+        <div class="screen" id="job-details">
+          <div class="header">
+            <button
+              class="header-back"
+              onclick="showScreen('profissional-dashboard')"
+            >
+              ←
+            </button>
+            <h2>Detalhes da Mudança</h2>
+          </div>
+
+          <div class="price-card">
+            <div class="price-label">Você Receberá</div>
+            <div class="price-value">R$ 342</div>
+            <div class="price-details">
+              <div class="price-detail">
+                <span>Valor total</span>
+                <span>R$ 380</span>
+              </div>
+              <div class="price-detail">
+                <span>Taxa da plataforma (10%)</span>
+                <span>- R$ 38</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-container">
+            <div class="form-group">
+              <label class="form-label">📍 Endereço de Retirada</label>
+              <div
+                style="
+                  background: #f1f5f9;
+                  padding: 16px;
+                  border-radius: 12px;
+                  font-size: 15px;
+                  color: #1e293b;
+                "
+              >
+                Av. Paulista, 1000<br />
+                Bela Vista, São Paulo - SP
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">📍 Endereço de Entrega</label>
+              <div
+                style="
+                  background: #f1f5f9;
+                  padding: 16px;
+                  border-radius: 12px;
+                  font-size: 15px;
+                  color: #1e293b;
+                "
+              >
+                Rua Augusta, 500<br />
+                Consolação, São Paulo - SP
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">📦 Informações da Mudança</label>
+              <div class="checkbox-list">
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">🏠</span>
+                  <span class="checkbox-text">Casa</span>
+                </div>
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">📦📦</span>
+                  <span class="checkbox-text">Mudança Média</span>
+                </div>
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">❄️</span>
+                  <span class="checkbox-text">Geladeira</span>
+                </div>
+                <div class="checkbox-item checked">
+                  <span class="checkbox-icon">🛋️</span>
+                  <span class="checkbox-text">Sofá</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">📅 Data e Horário</label>
+              <div
+                style="
+                  background: #fef3c7;
+                  padding: 16px;
+                  border-radius: 12px;
+                  font-size: 15px;
+                  color: #92400e;
+                  font-weight: 600;
+                "
+              >
+                Amanhã, 10 de Fevereiro às 09:00
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showScreen('gps-screen')">
+              ✓ Aceitar Mudança
+            </button>
+          </div>
+        </div>
+
+        <!-- GPS Screen -->
+        <div class="screen" id="gps-screen">
+          <div class="header">
+            <button class="header-back" onclick="showScreen('job-details')">
+              ←
+            </button>
+            <h2>Navegação</h2>
+          </div>
+
+          <div class="gps-map">🗺️</div>
+
+          <div class="gps-info">
+            <div class="gps-address">
+              <div class="gps-label">📍 Destino Atual</div>
+              <div class="gps-text">Av. Paulista, 1000 - Bela Vista</div>
+              <div style="margin-top: 8px; font-size: 14px; color: #64748b">
+                8.5 km • 25 min de viagem
+              </div>
+            </div>
+
+            <div class="gps-actions">
+              <button
+                class="gps-btn gps-btn-primary"
+                onclick="alert('Abrindo GPS do dispositivo...')"
+              >
+                🧭 Abrir no GPS
+              </button>
+              <button
+                class="gps-btn gps-btn-secondary"
+                onclick="alert('Ligando para o cliente...')"
+              >
+                📞 Ligar
+              </button>
+              <button
+                class="gps-btn gps-btn-secondary"
+                onclick="showScreen('photo-pickup')"
+              >
+                📸 Cheguei
+              </button>
+            </div>
+
+            <div
+              style="
+                margin-top: 24px;
+                padding: 16px;
+                background: #eff6ff;
+                border-radius: 12px;
+                border-left: 4px solid #2563eb;
+              "
+            >
+              <div style="font-weight: 600; color: #1e40af; margin-bottom: 4px">
+                ℹ️ Próximo Passo
+              </div>
+              <div style="font-size: 14px; color: #1e293b">
+                Ao chegar, tire fotos dos móveis antes da retirada
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Pickup Screen -->
+        <div class="screen" id="photo-pickup">
+          <div class="header">
+            <button class="header-back" onclick="showScreen('gps-screen')">
+              ←
+            </button>
+            <h2>Fotos - Retirada</h2>
+          </div>
+
+          <div class="photo-section">
+            <div
+              style="
+                background: #fef3c7;
+                padding: 16px;
+                border-radius: 12px;
+                margin-bottom: 24px;
+              "
+            >
+              <div style="font-weight: 600; color: #92400e; margin-bottom: 4px">
+                ⚠️ Importante
+              </div>
+              <div style="font-size: 14px; color: #92400e">
+                Fotografe todos os móveis e ambientes antes da retirada para
+                registro legal
+              </div>
+            </div>
+
+            <div class="form-label">Fotos Obrigatórias (mín. 4)</div>
+            <div class="upload-grid">
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Geladeira</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Sofá</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Ambiente</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Geral</div>
+              </div>
+            </div>
+
+            <button
+              class="btn btn-primary"
+              onclick="showScreen('photo-delivery')"
+            >
+              Iniciar Transporte →
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo Delivery Screen -->
+        <div class="screen" id="photo-delivery">
+          <div class="header">
+            <button class="header-back" onclick="showScreen('photo-pickup')">
+              ←
+            </button>
+            <h2>Fotos - Entrega</h2>
+          </div>
+
+          <div class="photo-section">
+            <div
+              style="
+                background: #d1fae5;
+                padding: 16px;
+                border-radius: 12px;
+                margin-bottom: 24px;
+              "
+            >
+              <div style="font-weight: 600; color: #065f46; margin-bottom: 4px">
+                📍 Local de Entrega
+              </div>
+              <div style="font-size: 14px; color: #065f46">
+                Rua Augusta, 500 - Consolação<br />
+                Fotografe os itens entregues
+              </div>
+            </div>
+
+            <div class="form-label">Fotos da Entrega (mín. 4)</div>
+            <div class="upload-grid">
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Item 1</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Item 2</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Item 3</div>
+              </div>
+              <div class="upload-box has-photo">
+                <div class="upload-icon">✓</div>
+                <div class="upload-text">Completo</div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showScreen('signature')">
+              Solicitar Assinatura →
+            </button>
+          </div>
+        </div>
+
+        <!-- Signature Screen -->
+        <div class="screen" id="signature">
+          <div class="header">
+            <button class="header-back" onclick="showScreen('photo-delivery')">
+              ←
+            </button>
+            <h2>Assinatura do Cliente</h2>
+          </div>
+
+          <div class="photo-section">
+            <div
+              style="
+                background: #eff6ff;
+                padding: 16px;
+                border-radius: 12px;
+                margin-bottom: 24px;
+              "
+            >
+              <div style="font-weight: 600; color: #1e40af; margin-bottom: 4px">
+                ✍️ Confirmação Final
+              </div>
+              <div style="font-size: 14px; color: #1e293b">
+                Solicite a assinatura digital do cliente para confirmar a
+                entrega
+              </div>
+            </div>
+
+            <div class="form-label">Assinatura Digital</div>
+            <canvas class="signature-canvas" id="signature-canvas"></canvas>
+
+            <div class="signature-actions">
+              <button class="btn btn-clear" onclick="clearSignature()">
+                🗑️ Limpar
+              </button>
+              <button class="btn btn-confirm" onclick="showScreen('success')">
+                ✓ Finalizar Mudança
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="screen" id="success">
+          <div class="success-screen">
+            <div class="success-icon">🎉</div>
+            <h2 class="success-title">Mudança Concluída!</h2>
+            <p class="success-text">
+              Parabéns! Você realizou mais uma mudança com sucesso.<br />
+              <strong>R$ 342,00</strong> serão creditados em sua conta.
+            </p>
+
+            <div class="form-label">Avalie o Cliente</div>
+            <div class="rating-stars">
+              <span class="star active">⭐</span>
+              <span class="star active">⭐</span>
+              <span class="star active">⭐</span>
+              <span class="star active">⭐</span>
+              <span class="star active">⭐</span>
+            </div>
+
+            <button
+              class="btn btn-primary"
+              onclick="showScreen('profissional-dashboard')"
+            >
+              Voltar ao Início
+            </button>
+
+            <button class="btn btn-secondary" style="margin-top: 12px">
+              📄 Ver Comprovante
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+      <button class="control-btn" onclick="showScreen('splash')">Splash</button>
+      <button class="control-btn" onclick="showScreen('welcome')">
+        Início
+      </button>
+      <button class="control-btn" onclick="showScreen('cliente-form')">
+        Cliente
+      </button>
+      <button
+        class="control-btn"
+        onclick="showScreen('profissional-dashboard')"
+      >
+        Profissional
+      </button>
+      <button class="control-btn" onclick="showScreen('gps-screen')">
+        GPS
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
